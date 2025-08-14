@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delfin V. Bobis Jr. — Portfolio</title>
+  <meta name="description" content="Portfolio of Delfin V. Bobis Jr.: projects, skills, experience, and education." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💼</text></svg>">
+  <style>
+    :root{ --bg:#0b0e14; --surface:#111624; --text:#f4f6fb; --muted:#b6c2d9; --brand:#5b9dff; --brand2:#7bf1a8; --ring:rgba(91,157,255,.45); --border:rgba(255,255,255,.08); --shadow:0 10px 30px rgba(0,0,0,.35); --radius:16px }
+    @media (prefers-color-scheme: light){ :root{--bg:#f7f9fc; --surface:#ffffff; --text:#0d1220; --muted:#475569; --border:#e6eaf2; --shadow:0 10px 30px rgba(2,6,23,.08)} }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Helvetica Neue',Arial,sans-serif; background:var(--bg); color:var(--text)}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; height:auto; display:block}
+    .container{width:min(1100px, 92%); margin-inline:auto}
+
+    /* NAV */
+    .nav{position:sticky; top:0; backdrop-filter:saturate(180%) blur(10px); background:color-mix(in oklab, var(--bg), #000 20%); border-bottom:1px solid var(--border); z-index:20}
+    .nav .row{display:flex; align-items:center; justify-content:space-between; padding:10px 0}
+    .brand{display:flex; gap:.6rem; align-items:center; font-weight:700}
+    .logo{width:36px; height:36px; display:grid; place-items:center; border-radius:12px; background:linear-gradient(135deg, var(--brand), var(--brand2)); box-shadow:var(--shadow)}
+    .links{display:flex; gap:.25rem}
+    .link{padding:.6rem .9rem; border-radius:12px; color:var(--muted)}
+    .link:hover{background:var(--surface); color:var(--text)}
+    .menu-btn{display:none; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:12px; padding:.5rem .7rem}
+    @media (max-width: 760px){
+      .links{display:none}
+      .menu-btn{display:inline-flex}
+      .mobile{display:none; position:absolute; left:0; right:0; top:56px; background:var(--surface); border-bottom:1px solid var(--border)}
+      .mobile a{display:block; padding:12px 4%; border-top:1px solid var(--border)}
+      .mobile.show{display:block}
+    }
+
+    /* HERO */
+    header.hero{padding:56px 0 28px}
+    .grid{display:grid; grid-template-columns:1.1fr .9fr; gap:28px}
+    @media (max-width: 880px){.grid{grid-template-columns:1fr}}
+    .badge{display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .7rem; border-radius:999px; background:linear-gradient(135deg, color-mix(in oklab, var(--brand), #fff 10%), color-mix(in oklab, var(--brand2), #fff 10%)); color:#0b1220; font-weight:600; box-shadow:var(--shadow)}
+    h1{font-size:clamp(26px, 5vw, 44px); line-height:1.15; margin:16px 0}
+    p.lead{color:var(--muted); font-size:clamp(15px, 2.2vw, 18px)}
+    .btn{display:inline-flex; align-items:center; gap:.5rem; padding:.7rem 1rem; border-radius:14px; border:1px solid var(--border); background:var(--surface); color:var(--text); box-shadow:var(--shadow)}
+    .btn:hover{outline:2px solid var(--ring)}
+    .ghost{background:transparent}
+
+    /* Sections */
+    section{padding:32px 0}
+    .section-title{display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin:0 0 14px}
+    .section-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+
+    /* Chips, tags */
+    .meta{display:flex; gap:.6rem; flex-wrap:wrap}
+    .chip,.pill{display:inline-flex; align-items:center; gap:.4rem; padding:.45rem .7rem; border-radius:999px; border:1px solid var(--border); color:var(--muted)}
+
+    /* Skills */
+    .skills{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+    @media (max-width: 1000px){.skills{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width: 700px){.skills{grid-template-columns:repeat(2,1fr)}}
+    .skill{padding:12px 14px; border:1px dashed var(--border); border-radius:14px; color:var(--muted)}
+
+    /* Projects */
+    .projects{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    @media (max-width: 1000px){.projects{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 640px){.projects{grid-template-columns:1fr}}
+    .card{display:flex; flex-direction:column; gap:10px; padding:14px; border-radius:16px; border:1px solid var(--border); background:var(--surface); box-shadow:var(--shadow)}
+    .thumb{aspect-ratio:16/9; border-radius:12px; background:linear-gradient(135deg, color-mix(in oklab, var(--brand), #000 20%), color-mix(in oklab, var(--brand2), #000 10%)); display:grid; place-items:center; color:#001; font-weight:800; letter-spacing:.2px}
+    .tag{font-size:.85rem; color:var(--muted); border:1px solid var(--border); padding:.25rem .55rem; border-radius:999px}
+
+    /* Contact */
+    .contact{display:grid; grid-template-columns:2fr 1fr; gap:18px}
+    @media (max-width:880px){.contact{grid-template-columns:1fr}}
+    form{display:grid; gap:10px}
+    input, textarea{width:100%; padding:.8rem 1rem; border-radius:12px; border:1px solid var(--border); background:transparent; color:var(--text)}
+    input:focus, textarea:focus{outline:2px solid var(--ring)}
+
+    .top{position:fixed; right:16px; bottom:16px; display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow)}
+    .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0}
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container row">
+      <a href="#home" class="brand">
+        <span class="logo" aria-hidden="true">⚡</span>
+        <span>Delfin V. Bobis Jr.</span>
+      </a>
+      <div class="links" id="navLinks">
+        <a class="link" href="#projects">Projects</a>
+        <a class="link" href="#skills">Skills</a>
+        <a class="link" href="#experience">Experience</a>
+        <a class="link" href="#education">Education</a>
+        <a class="link" href="#contact">Contact</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+    </div>
+    <div class="mobile" id="mobileMenu" role="menu">
+      <a href="#projects" role="menuitem">Projects</a>
+      <a href="#skills" role="menuitem">Skills</a>
+      <a href="#experience" role="menuitem">Experience</a>
+      <a href="#education" role="menuitem">Education</a>
+      <a href="#contact" role="menuitem">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="hero container">
+    <div class="grid">
+      <div>
+        <span class="badge">Open to Internship</span>
+        <h1>Hi, I’m <span style="color:var(--brand)">Delfin</span> — IT Student</h1>
+        <p class="lead">To obtain an internship position where I can apply my skills with professionalism and dedication, maintain high standards of excellence, and grow through practical experience and mentorship. I am eager to learn from industry experts and committed to contributing positively to the company.</p>
+        <div class="meta" style="margin-top:12px">
+          <span class="chip">📍 Muntinlupa City, Philippines</span>
+          <a class="chip" href="mailto:delfinojr26@gmail.com">✉️ delfinojr26@gmail.com</a>
+          <a class="chip" href="tel:+639507818674">📱 +63 950 781 8674</a>
+          <a class="chip" href="https://github.com/Delfs2dev" target="_blank" rel="noreferrer">🐙 github.com/Delfs2dev</a>
+        </div>
+        <div style="margin-top:14px; display:flex; gap:.6rem; flex-wrap:wrap">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn ghost" href="mailto:delfinojr26@gmail.com">Contact Me</a>
+        </div>
+      </div>
+      <div class="section-card">
+        <h3 style="margin-top:0">Snapshot</h3>
+        <ul style="margin:0; padding-left:18px; color:var(--muted)">
+          <li>Microsoft Office (Word, Excel, PowerPoint)</li>
+          <li>Basic: HTML/CSS/JavaScript, Python, Java, PHP, MySQL</li>
+          <li>Hardware troubleshooting & setup</li>
+          <li>Networking & cybersecurity fundamentals</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="container">
+    <div class="section-title">
+      <h2>Featured Projects</h2>
+      <a class="btn ghost" href="https://github.com/Delfs2dev" target="_blank" rel="noreferrer">GitHub Profile →</a>
+    </div>
+    <div class="projects">
+      <!-- Project 1 -->
+      <article class="card">
+        <div class="thumb">SnapEye</div>
+        <h3 style="margin:0">SnapEye — Android CCTV with Face Recognition</h3>
+        <p class="muted">Multi‑camera support, privacy mode, push‑to‑talk, and email alerts for unknown faces. Built as a learning project to explore Android camera APIs and basic OpenCV integration.</p>
+        <div class="meta">
+          <span class="tag">Kotlin</span>
+          <span class="tag">Android Studio</span>
+          <span class="tag">OpenCV (basic)</span>
+        </div>
+        <div style="display:flex; gap:.6rem; margin-top:6px">
+          <a class="btn" href="#" aria-disabled="true">Demo (coming soon)</a>
+          <a class="btn ghost" href="https://github.com/Delfs2dev" target="_blank" rel="noreferrer">Source (GitHub)</a>
+        </div>
+      </article>
+      <!-- Project 2 -->
+      <article class="card">
+        <div class="thumb">SmartCam</div>
+        <h3 style="margin:0">AI Smart Home Surveillance (Raspberry Pi)</h3>
+        <p class="muted">Face‑based access, SMS intruder alerts, and a simple desktop dashboard. Focused on learning Python, OpenCV, and hardware setup.</p>
+        <div class="meta">
+          <span class="tag">Python</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">Raspberry Pi</span>
+        </div>
+        <div style="display:flex; gap:.6rem; margin-top:6px">
+          <a class="btn" href="#" aria-disabled="true">Demo (coming soon)</a>
+          <a class="btn ghost" href="https://github.com/Delfs2dev" target="_blank" rel="noreferrer">Code (GitHub)</a>
+        </div>
+      </article>
+      <!-- Project 3 -->
+      <article class="card">
+        <div class="thumb">Inventory</div>
+        <h3 style="margin:0">Simple Inventory System (CRUD)</h3>
+        <p class="muted">A basic CRUD web app to track items, quantities, and prices. Good practice in forms, validation, and database operations.</p>
+        <div class="meta">
+          <span class="tag">HTML/CSS/JS</span>
+          <span class="tag">PHP</span>
+          <span class="tag">MySQL</span>
+        </div>
+        <div style="display:flex; gap:.6rem; margin-top:6px">
+          <a class="btn" href="#" aria-disabled="true">Live (optional)</a>
+          <a class="btn ghost" href="https://github.com/Delfs2dev" target="_blank" rel="noreferrer">Repository</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="container">
+    <div class="section-title">
+      <h2>Skills</h2>
+    </div>
+    <div class="skills">
+      <div class="skill">Microsoft Office (Word / Excel / PowerPoint)</div>
+      <div class="skill">HTML / CSS / JavaScript (basic)</div>
+      <div class="skill">Python (basic)</div>
+      <div class="skill">Java (basic)</div>
+      <div class="skill">PHP / MySQL (basic)</div>
+      <div class="skill">Hardware troubleshooting</div>
+      <div class="skill">Networking fundamentals</div>
+      <div class="skill">Cybersecurity fundamentals</div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="container">
+    <div class="section-title">
+      <h2>Experience</h2>
+    </div>
+    <div class="timeline">
+      <div class="item section-card">
+        <div class="when">2015 — Present</div>
+        <div>
+          <strong>Helper / Sales Associate</strong> — CLARENPAUL TRADING, Tunasan, Muntinlupa City
+          <p class="muted">Assisted customers, managed inventory, and supported daily store operations.</p>
+        </div>
+      </div>
+      <div class="item section-card">
+        <div class="when">2014 — 2015</div>
+        <div>
+          <strong>Cook</strong> — Adobo Connection, Alabang Town Center
+          <p class="muted">Prepared menu items and maintained kitchen standards.</p>
+        </div>
+      </div>
+      <div class="item section-card">
+        <div class="when">2014 — 2015</div>
+        <div>
+          <strong>Logistics Helper</strong> — Philippines Food Asia Corp., Las Piñas City
+          <p class="muted">Supported logistics and warehouse activities.</p>
+        </div>
+      </div>
+      <div class="item section-card">
+        <div class="when">2013 — 2014</div>
+        <div>
+          <strong>Stock Clerk</strong> — ACE Hardware, Parañaque City
+          <p class="muted">Stocked shelves, tracked items, and assisted customers.</p>
+        </div>
+      </div>
+      <div class="item section-card">
+        <div class="when">2010 — 2011</div>
+        <div>
+          <strong>Service Crew</strong> — Yummy Roast Inc., SM Southmall, Las Piñas City
+          <p class="muted">Provided customer service and handled POS transactions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="container">
+    <div class="section-title">
+      <h2>Education</h2>
+    </div>
+    <div class="timeline">
+      <div class="item section-card">
+        <div class="when">2022 — Present</div>
+        <div>
+          <strong>Pamantasan ng Lungsod ng Muntinlupa (PLMun)</strong> — Bachelor of Science in Information Technology
+          <p class="muted">Relevant coursework: Web Development; Database Management Systems; Object‑Oriented Programming; Networking Fundamentals.</p>
+        </div>
+      </div>
+      <div class="item section-card">
+        <div class="when">2012</div>
+        <div>
+          <strong>Muntinlupa City Technical Institute (TESDA)</strong> — Basic Computer
+          <p class="muted">MCTI‑TESDA Bayanan, Muntinlupa City.</p>
+        </div>
+      </div>
+      <div class="item section-card">
+        <div class="when">2005 — 2010</div>
+        <div>
+          <strong>Muntinlupa National High School</strong> — Secondary
+          <p class="muted">NBP Reservation, Brgy. Poblacion, Muntinlupa City.</p>
+        </div>
+      </div>
+      <div class="item section-card">
+        <div class="when">1999 — 2005</div>
+        <div>
+          <strong>Muntinlupa Elementary School</strong> — Primary
+          <p class="muted">District 1, Brgy. Poblacion, Muntinlupa City.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact" class="container" aria-labelledby="contact-heading">
+    <div class="section-title">
+      <h2 id="contact-heading">Contact</h2>
+    </div>
+    <div class="contact">
+      <div class="section-card">
+        <form action="mailto:delfinojr26@gmail.com" method="post" enctype="text/plain">
+          <label>
+            Name
+            <input name="name" placeholder="Your name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="5" placeholder="How can I help?" required></textarea>
+          </label>
+          <button class="btn" type="submit">Send Message</button>
+          <p style="color:var(--muted); font-size:.9rem">Or email me directly: <a href="mailto:delfinojr26@gmail.com">delfinojr26@gmail.com</a></p>
+        </form>
+      </div>
+      <div class="section-card">
+        <h3 style="margin-top:0">Quick Links</h3>
+        <div class="socials" style="display:flex; gap:.6rem; flex-wrap:wrap">
+          <a class="pill" href="mailto:delfinojr26@gmail.com">✉️ Email</a>
+          <a class="pill" href="tel:+639507818674">📱 Call</a>
+          <a class="pill" href="https://github.com/Delfs2dev" target="_blank" rel="noreferrer">🐙 GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#home" class="top" title="Back to top">↑<span class="sr-only">Back to top</span></a>
+
+  <script>
+    // Theme toggle with localStorage (press T to toggle)
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const stored = localStorage.getItem('theme');
+    const setTheme = (mode)=>{ document.documentElement.style.colorScheme = mode; localStorage.setItem('theme', mode); }
+    if(stored){ setTheme(stored); } else { setTheme(prefersDark? 'dark':'light'); }
+    document.addEventListener('keydown', (e)=>{ if(e.key.toLowerCase()==='t'){ const now=(localStorage.getItem('theme')||'light')==='light'?'dark':'light'; setTheme(now); } });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobile = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', ()=>{
+      const show = !mobile.classList.contains('show');
+      mobile.classList.toggle('show', show);
+      menuBtn.setAttribute('aria-expanded', String(show));
+    });
+  </script>
+</body>
+</html>
